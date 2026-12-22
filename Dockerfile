@@ -12,7 +12,7 @@ RUN dotnet publish src/NotionMultiMcp/NotionMultiMcp.csproj -c Release -o /app -
 
 # ---------- runtime ----------
 # "chiseled": no shell, non-root user, small image -> fast cold start after scaling to zero.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:2721816bf06e13da5a162a9e3ee759ae475697f75730e25cca647976034896e0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:b0d2fb5222beaf8dd6501192a8cafbef42a04fcfcc72602ecd4c4e756aacc2fb
 WORKDIR /app
 COPY --from=build /app .
 ENV ASPNETCORE_HTTP_PORTS=8080
