@@ -21,5 +21,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The SDK, runtime, global.json and net10.0 move to a new .NET major together, by hand; a lone image bump
+    # breaks the build (global.json only rolls forward within 10.x).
+    ignore:
+      - dependency-name: dotnet/sdk
+        update-types: ["version-update:semver-major"]
+      - dependency-name: dotnet/aspnet
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore
