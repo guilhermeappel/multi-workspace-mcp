@@ -1,7 +1,7 @@
 # Base images are pinned by digest (the tag is kept for readability); Dependabot updates both.
 
 # ---------- build ----------
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60 AS build
 WORKDIR /src
 # .editorconfig carries the analyzer severities; without it the Recommended set fails the build on rules the project turns off.
 COPY global.json nuget.config .editorconfig Directory.Build.props Directory.Packages.props ./
